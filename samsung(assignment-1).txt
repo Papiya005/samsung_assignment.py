@@ -1,0 +1,167 @@
+mport numpy as np
+# 1. Create a 5×5 matrix with values 1,2,3,…,25.
+mat_5x5 = np.arange(1, 26).reshape(5, 5)
+print("1. 5x5 matrix:\n", mat_5x5)
+# 2. Generate a 4×4 identity matrix.
+identity_4x4 = np.eye(4)
+print("\n2. 4x4 Identity matrix:\n", identity_4x4)
+# 3. 1D array from 100 to 200 with step 10.
+arr_100_200 = np.arange(100, 201, 10)
+print("\n3. 1D array 100 to 200 step 10:\n", arr_100_200)
+# 4. Random 3×3 matrix and its determinant.
+rand_3x3 = np.random.randint(size=(3, 3), low=1, high=10)
+det_3x3 = np.linalg.det(rand_3x3)
+print("\n4. Random 3x3 matrix:\n", rand_3x3)
+print("Determinant:", det_3x3)
+# 5. 10 random integers between 1 and 100.
+rand_ints = np.random.randint(1, 101, 10)
+print("\n5. 10 random integers:\n", rand_ints)
+# 6. Reshape 1D array of size 12 into 3×4 matrix.
+arr_12 = np.arange(12)
+mat_3x4 = arr_12.reshape(3, 4)
+print("\n6. 3x4 matrix:\n", mat_3x4)
+# 7. Matrix multiplication of two 3×3 matrices.
+A = np.random.randint(1, 10, (3, 3))
+B = np.random.randint(1, 10, (3, 3))
+matmul = np.dot(A, B)
+print("\n7. Matrix A:\n", A)
+print("Matrix B:\n", B)
+print("Matrix multiplication:\n", matmul)
+# 8. Eigenvalues and eigenvectors of a 2×2 matrix.
+mat_2x2 = np.array([[4, 2], [1, 3]])
+eigvals, eigvecs = np.linalg.eig(mat_2x2)
+print("\n8. 2x2 matrix:\n", mat_2x2)
+print("Eigenvalues:", eigvals)
+print("Eigenvectors:\n", eigvecs)
+# 9. 5×5 random matrix and extract diagonal.
+rand_5x5 = np.random.rand(5, 5)
+diag_5x5 = np.diag(rand_5x5)
+print("\n9. 5x5 random matrix:\n", rand_5x5)
+print("Diagonal elements:", diag_5x5)
+# 10. Normalize a 1D array
+arr = np.random.randint(1, 100, 10)
+norm_arr = (arr - arr.min()) / (arr.max() - arr.min())
+print("\n10:\nOriginal:", arr, "\nNormalized:", norm_arr)
+# 11. Sort array by row and column
+arr2d = np.random.randint(1, 100, (4, 4))
+sorted_rows = np.sort(arr2d, axis=1)
+sorted_cols = np.sort(arr2d, axis=0)
+print("\n11:\nOriginal:\n", arr2d, "\nRow-wise:\n", sorted_rows, "\nCol-wise:\n", sorted_cols)
+# 12. Indices of max and min
+arr1 = np.random.randint(1, 100, 10)
+print("\n12:\nArray:", arr1, "\nMax index:", arr1.argmax(), "\nMin index:", arr1.argmin())
+# 13. Flatten 2D array
+arr2 = np.arange(9).reshape(3, 3)
+print("\n13:\nRavel:", arr2.ravel(), "\nFlatten:", arr2.flatten())
+# 14. Inverse of 3×3 matrix
+mat3 = np.random.randint(1, 10, (3, 3))
+inv = np.linalg.inv(mat3)
+print("\n14:\nMatrix:\n", mat3, "\nInverse:\n", inv)
+# 15. Random permutation of 1–10
+perm = np.random.permutation(np.arange(1, 11))
+print("\n15:\n", perm)
+# 16. Replace even numbers with -1
+arr3 = np.arange(21)
+arr3[arr3 % 2 == 0] = -1
+print("\n16:\n", arr3)
+# 17. Dot product
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+dot = np.dot(a, b)
+print("\n17:\n", dot)
+# 18. Trace of 5×5 random matrix
+rand5 = np.random.rand(5, 5)
+trace = np.trace(rand5)
+print("\n18:\nTrace:", trace)
+# 19. Split 1D array into 3 equal parts
+arr_split = np.arange(9)
+splits = np.split(arr_split, 3)
+print("\n19:\n", splits)
+# 20. 3D array mean across axis=0
+arr3d = np.random.rand(3, 3, 3)
+mean_axis0 = arr3d.mean(axis=0)
+print("\n20:\n", mean_axis0)
+# 21. Cumulative sum
+arr4 = np.arange(1, 11)
+cumsum = np.cumsum(arr4)
+print("\n21:\n", cumsum)
+# 22. Extract upper triangular matrix
+arr4x4 = np.random.randint(1, 10, (4, 4))
+upper_tri = np.triu(arr4x4)
+print("\n22:\nOriginal:\n", arr4x4, "\nUpper triangular:\n", upper_tri)
+# 23. Checkerboard pattern 6×6
+checkerboard = np.indices((6, 6)).sum(axis=0) % 2
+print("\n23:\n", checkerboard)
+# 24. Element-wise sqrt
+rand3 = np.random.rand(3, 3)
+sqrt_matrix = np.sqrt(rand3)
+print("\n24:\n", sqrt_matrix)
+# 25. Reverse array without slicing
+arr20 = np.arange(20)
+reversed_arr = np.flip(arr20)
+print("\n25:\n", reversed_arr)
+# 26. Merge arrays vertically and horizontally
+arrA = np.array([[1, 2], [3, 4]])
+arrB = np.array([[5, 6], [7, 8]])
+vert = np.vstack((arrA, arrB))
+horiz = np.hstack((arrA, arrB))
+print("\n26:\nVertical:\n", vert, "\nHorizontal:\n", horiz)
+# 27. Row-wise & column-wise sum
+arr5 = np.random.randint(1, 10, (3, 3))
+print("\n27:\nArray:\n", arr5, "\nRow sum:", arr5.sum(axis=1), "\nCol sum:", arr5.sum(axis=0))
+# 28. Replace NaN with column mean
+arr_nan = np.array([[1, np.nan, 3], [4, 5, np.nan]])
+col_means = np.nanmean(arr_nan, axis=0)
+inds = np.where(np.isnan(arr_nan))
+arr_nan[inds] = np.take(col_means, inds[1])
+print("\n28:\n", arr_nan)
+# 29. Cosine similarity
+x = np.array([1, 2, 3])
+y = np.array([4, 5, 6])
+cos_sim = np.dot(x, y) / (np.linalg.norm(x) * np.linalg.norm(y))
+print("\n29:\n", cos_sim)
+# 30. Rotate 4×4 matrix by 90 degrees
+arr_rot = np.arange(16).reshape(4, 4)
+rot90 = np.rot90(arr_rot)
+print("\n30:\n", rot90)
+# 31. Structured array
+data = np.array([('Alice', 25, 88.5), ('Bob', 30, 92.0)], dtype=[('name', 'U10'), ('age', 'i4'), ('marks', 'f4')])
+print("\n31:\n", data)
+# 32. Rank of 3×3 matrix
+mat_rank = np.random.randint(1, 10, (3, 3))
+rank = np.linalg.matrix_rank(mat_rank)
+print("\n32:\n", rank)
+# 33. Normalize each row to unit length
+mat_norm = np.random.rand(5, 5)
+row_norm = mat_norm / np.linalg.norm(mat_norm, axis=1, keepdims=True)
+print("\n33:\n", row_norm)
+# 34. Check arrays equal element-wise
+arr6 = np.array([1, 2, 3])
+arr7 = np.array([1, 2, 3])
+print("\n34:\n", np.array_equal(arr6, arr7))
+# 35. Histogram of random dataset
+data = np.random.randn(1000)
+hist, bins = np.histogram(data, bins=10)
+print("\n35:\nHist:", hist, "\nBins:", bins)
+# 36. Broadcasting add 1D to 2D
+arr2d2 = np.ones((3, 3))
+arr1d = np.array([1, 2, 3])
+broadcasted = arr2d2 + arr1d
+print("\n36:\n", broadcasted)
+# 37. Unique values & counts
+arr8 = np.array([1, 2, 2, 3, 3, 3, 4])
+unique, counts = np.unique(arr8, return_counts=True)
+print("\n37:\n", dict(zip(unique, counts)))
+# 38. Pearson correlation coefficient
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([5, 4, 3, 2, 1])
+corr = np.corrcoef(x, y)[0, 1]
+print("\n38:\n", corr)
+# 39. Numerical gradient of 1D array
+arr9 = np.array([1, 2, 4, 7, 11])
+grad = np.gradient(arr9)
+print("\n39:\n", grad)
+# 40. Singular Value Decomposition (SVD)
+mat_svd = np.random.rand(3, 3)
+U, S, Vt = np.linalg.svd(mat_svd)
+print("\n40:\nU:\n", U, "\nS:\n", S, "\nVt:\n", Vt)
